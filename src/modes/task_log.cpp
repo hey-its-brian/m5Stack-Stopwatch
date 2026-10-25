@@ -232,6 +232,19 @@ void TaskLog::draw(M5Canvas& c, uint32_t now) {
   else drawMain(c, now);
 }
 
+uint32_t TaskLog::refreshMs(uint32_t now) const {
+  uint32_t ms = active_ >= 0 ? untilTick(now - activeSince_, false) : 1000;
+  if (cursorAt_ && now - cursorAt_ < kPreviewMs) ms = min(ms, kPreviewMs - (now - cursorAt_) + 1);
+  return ms;
+}
+
+bool TaskLog::glance(uint32_t, float& frac, uint16_t& color) const {
+  if (active_ < 0) return false;
+  frac = 1.0f;  // a full ring in the color of what you're doing
+  color = cfg::kCategoryColors[active_];
+  return true;
+}
+
 String TaskLog::status(uint32_t now) const {
   if (active_ < 0) return "idle";
   return String(cfg::kCategories[active_]) + " " + ui::fmtShort(now - activeSince_);

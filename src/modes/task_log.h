@@ -16,6 +16,8 @@ class TaskLog : public Mode {
   void draw(M5Canvas& c, uint32_t now) override;
   bool busy() const override { return active_ >= 0; }
   String status(uint32_t now) const override;
+  uint32_t refreshMs(uint32_t now) const override;
+  bool glance(uint32_t now, float& frac, uint16_t& color) const override;
 
   void clearToday();
 

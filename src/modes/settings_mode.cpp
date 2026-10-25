@@ -11,17 +11,18 @@ namespace {
 
 enum Item : uint8_t {
   kCheckin, kWork, kShort, kLong, kRounds, kFlowRatio, kVolume, kVibration, kBrightness,
-  kAutoDim, kClockFmt, kClockHour, kClockMin, kClearLog, kNumItems
+  kAutoDim, kScreenOff, kPowerSaver, kClockFmt, kClockHour, kClockMin, kClearLog, kNumItems
 };
 
 const char* const kNames[kNumItems] = {
   "Check-in every", "Focus length", "Short break", "Long break", "Long break every",
-  "Flow break ratio", "Volume", "Vibration", "Brightness", "Auto-dim", "Clock format",
+  "Flow break ratio", "Volume", "Vibration", "Brightness", "Auto-dim", "Screen off", "Power saver", "Clock format",
   "Clock hour", "Clock minute", "Clear today's log",
 };
 
 constexpr uint8_t kCheckinOpts[] = {0, 15, 20, 30, 45, 60, 90};
 constexpr uint8_t kDimOpts[] = {0, 30, 60, 120, 240};
+constexpr uint8_t kScreenOffOpts[] = {0, 30, 60, 120, 240};
 constexpr uint32_t kConfirmMs = 3000;
 
 // Step through a list of allowed values, wrapping at either end.
@@ -68,6 +69,8 @@ void SettingsMode::change(int dir, uint32_t now) {
     case kVibration: s.vibration = stepRange(s.vibration, dir, 0, 2, 1); break;
     case kBrightness: s.brightness = stepRange(s.brightness, dir, 1, 5, 1); break;
     case kAutoDim: s.dimAfterSec = stepList(kDimOpts, s.dimAfterSec, dir); break;
+    case kScreenOff: s.screenOffSec = stepList(kScreenOffOpts, s.screenOffSec, dir); break;
+    case kPowerSaver: s.powerSaver = !s.powerSaver; break;
     case kClockFmt: s.clock24h = !s.clock24h; break;
     case kClockHour: clk::adjust(dir * 3600); return;
     case kClockMin: clk::adjust(dir * 60); return;
@@ -100,6 +103,8 @@ String SettingsMode::value(int item, uint32_t now) const {
     case kVibration: return kVib[s.vibration > 2 ? 2 : s.vibration];
     case kBrightness: return String(s.brightness) + " / 5";
     case kAutoDim: return s.dimAfterSec ? String(s.dimAfterSec) + " s" : "Never";
+    case kScreenOff: return s.screenOffSec ? String(s.screenOffSec) + " s after dim" : "Never";
+    case kPowerSaver: return s.powerSaver ? "On" : "Off";
     case kClockFmt: return s.clock24h ? "24 hour" : "12 hour";
     case kClockHour:
     case kClockMin: return clk::now();

@@ -14,6 +14,9 @@ struct Settings {
   uint8_t  brightness     = 3;    // 1..5
   uint8_t  dimAfterSec    = 60;   // 0 = never
   bool     clock24h       = false;
+  // Added in power-saving update; keep new fields at the end so older saves still load.
+  uint8_t  screenOffSec   = 60;   // seconds after dimming; 0 = never
+  bool     powerSaver     = true; // light sleep while the screen is dimmed/off
 };
 
 extern Settings g_settings;

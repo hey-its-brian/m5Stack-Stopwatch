@@ -38,10 +38,28 @@ When a timer finishes, it brings itself to the front with sound and vibration, w
 ## Settings
 
 Check-in interval (off/15–90 min), focus/short/long lengths, rounds per long break, flow
-break ratio, volume, vibration (off/low/high), brightness, auto-dim, 12/24h clock, clock hour/minute
-adjust, and *Clear today's log* (press A twice). Settings and the task log persist across reboots.
+break ratio, volume, vibration (off/low/high), brightness, auto-dim, screen off, power saver,
+12/24h clock, clock hour/minute adjust, and *Clear today's log* (press A twice). Settings and the task log persist across reboots.
 
 On first boot the RTC is set from the firmware build time. Fine-tune it in Settings → Clock hour/minute.
+
+## Battery life
+
+- **Redraws only on change.** Each screen reports when it next changes, usually once a second, so the
+  display isn't refreshed 30×/s for nothing.
+- **Dim → glance → off.** After *Auto-dim* (default 60 s) the screen drops to a minimal "glance"
+  view: a thin progress ring, the time, and what's running, so few AMOLED pixels are lit. After
+  *Screen off* (default 60 s more) the panel sleeps. Alarms and check-ins turn it back on.
+- **Light sleep** (*Power saver*, on by default). While dimmed or off, the CPU sleeps between
+  updates and either key wakes it instantly. Touch is only checked every 0.5–1 s in this state,
+  so **press a key to wake it**. Light sleep is skipped while on USB power so the serial link stays up.
+- **80 MHz CPU** instead of 240 MHz.
+- **Unused hardware off:** the IMU and microphone are never started, and the speaker amp is powered
+  down 0.5 s after each sound.
+- Wi-Fi and Bluetooth are never turned on.
+
+If keys feel laggy waking from dim, or anything misbehaves after waking, set *Power saver* to Off
+to confirm whether light sleep is the cause.
 
 ## Customizing
 
