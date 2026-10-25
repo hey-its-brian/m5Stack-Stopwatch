@@ -223,6 +223,24 @@ void Focus::draw(M5Canvas& c, uint32_t now) {
   holdHint(c, "hold A: menu   hold B: reset");
 }
 
+uint32_t Focus::refreshMs(uint32_t now) const {
+  if (st_ == St::Paused || st_ == St::Waiting) return untilBlink(now);
+  if (st_ != St::Running) return 1000;
+  if (flow_ && phase_ == Phase::Work) return untilTick(sw_.elapsed(now), false);
+  return untilTick(remaining(now), true);
+}
+
+bool Focus::glance(uint32_t now, float& frac, uint16_t& color) const {
+  if (st_ != St::Running && st_ != St::Paused) return false;
+  color = phaseColor(phase_);
+  if (flow_ && phase_ == Phase::Work) {
+    frac = (float)(sw_.elapsed(now) % kFlowLapMs) / kFlowLapMs;
+  } else {
+    frac = durMs_ ? (float)remaining(now) / durMs_ : 0;
+  }
+  return true;
+}
+
 String Focus::status(uint32_t now) const {
   switch (st_) {
     case St::Setup: return flow_ ? "flow" : "pomodoro";

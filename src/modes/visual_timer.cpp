@@ -134,6 +134,22 @@ void VisualTimer::draw(M5Canvas& c, uint32_t now) {
   }
 }
 
+uint32_t VisualTimer::refreshMs(uint32_t now) const {
+  switch (st_) {
+    case St::Running: return showDigits_ ? untilTick(remaining(now), true) : 1000;
+    case St::Paused:
+    case St::Done: return untilBlink(now);
+    default: return 1000;
+  }
+}
+
+bool VisualTimer::glance(uint32_t now, float& frac, uint16_t& color) const {
+  if (st_ != St::Running && st_ != St::Paused) return false;
+  frac = (float)remaining(now) / durMs_;
+  color = ui::urgency(frac);
+  return true;
+}
+
 String VisualTimer::status(uint32_t now) const {
   switch (st_) {
     case St::Running: return ui::fmtDuration(remaining(now)) + " left";

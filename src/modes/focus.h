@@ -14,6 +14,8 @@ class Focus : public Mode {
   void draw(M5Canvas& c, uint32_t now) override;
   bool busy() const override { return st_ == St::Running; }
   String status(uint32_t now) const override;
+  uint32_t refreshMs(uint32_t now) const override;
+  bool glance(uint32_t now, float& frac, uint16_t& color) const override;
 
  private:
   enum class St : uint8_t { Setup, Running, Paused, Waiting };

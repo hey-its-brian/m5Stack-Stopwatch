@@ -14,8 +14,9 @@ constexpr uint8_t kBrightLevels[] = {0, 30, 70, 120, 180, 255};
 void loadSettings() {
   Preferences p;
   if (!p.begin("focus", true)) return;
-  if (p.getUChar("ver", 0) == kVersion && p.getBytesLength("cfg") == sizeof(Settings)) {
-    p.getBytes("cfg", &g_settings, sizeof(Settings));
+  size_t len = p.getBytesLength("cfg");
+  if (p.getUChar("ver", 0) == kVersion && len > 0 && len <= sizeof(Settings)) {
+    p.getBytes("cfg", &g_settings, len);  // shorter (older) saves keep defaults for new fields
   }
   p.end();
 }
